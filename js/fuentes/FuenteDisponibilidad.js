@@ -50,7 +50,10 @@ export class FuenteDatoCongelado extends FuenteDisponibilidad {
 
 /** Para otra hora: solo previsión orientativa. */
 export class FuentePrevision extends FuenteDisponibilidad {
-  obtener(parking, ctx) { return ctx.esAhora ? null : new DisponibilidadPrevision({ nivel: ctx.prevision(parking) }); }
+  obtener(parking, ctx) {
+    const nivel = ctx.esAhora ? null : ctx.prevision(parking);
+    return nivel ? new DisponibilidadPrevision({ nivel }) : null; // sin modelo para ese sitio, no se opina
+  }
 }
 
 /** Último recurso: siempre responde "desconocida". */
