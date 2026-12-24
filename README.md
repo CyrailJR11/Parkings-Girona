@@ -2,6 +2,8 @@
 
 Web para el móvil que responde a «¿dónde me conviene aparcar en Girona?».
 
+**Web:** https://cyrailjr11.github.io/Parkings-Girona/
+
 - **Comparador**: eliges adónde vas, cuánto rato y cuándo llegas, y ordena los parkings y los aparcamientos gratuitos por precio y minutos a pie (aproximados). También dice si te sirve la zona azul y descarta la zona de bajas emisiones (ZBE) si tu coche no tiene etiqueta.
 - **24 aparcamientos municipales gratuitos** fuera de la ZBE, según el [plano oficial de junio de 2025](https://web.girona.cat/documents/20147/271997/planol-aparcaments-fora-zbe-girona.pdf).
 - **Precios** solo de tarifas publicadas por el operador, con enlace y fecha de comprobación. Si no hay tarifa oficial: «Precio no disponible».
@@ -55,6 +57,7 @@ Disponibilidad (abstracta) → Real | Aviso | Congelada | Prevision | Desconocid
 FuenteDisponibilidad (abstracta)  — ServicioDisponibilidad las prueba en orden
 ├── FuenteOperadorEnVivo  (Saba, vía Supabase)
 ├── FuenteAvisos          (conductores, últimos 45 min)
+├── FuenteDatoCongelado   (Saba lleva más de 6 h con el mismo número: no es fiable)
 ├── FuentePrevision       (solo si eliges otra hora)
 └── FuenteDesconocida     (siempre responde: nunca se inventa un número)
 ```
