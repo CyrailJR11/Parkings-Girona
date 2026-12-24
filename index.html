@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d5bbf">
-<meta name="description" content="Aparcamientos públicos de Girona: plazas libres reales cuando el operador las publica, avisos de conductores en directo y zonas azul y verde.">
+<meta name="description" content="¿Dónde te conviene aparcar en Girona? Compara precio, minutos a pie y aparcamientos gratuitos. Plazas libres reales cuando el operador las publica, avisos de conductores en directo y zonas azul y verde.">
 <title>Aparca Girona</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -41,7 +41,7 @@ aside{background:var(--panel);border-right:1px solid var(--line);display:flex;fl
 h1{font:600 26px/1 var(--display);margin:0}
 .sub{color:var(--muted);font-size:13px;margin:0}
 [hidden]{display:none!important}
-.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:1.2fr 1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .tabs button{border:none;background:transparent;padding:8px;font:600 14px/1 var(--body);cursor:pointer;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--sign);color:var(--sign-fg)}
 .when{display:grid;gap:6px}
@@ -59,7 +59,7 @@ input[type=range]{flex:1;min-width:110px;accent-color:var(--sign)}
 .banner{font-size:13px;background:color-mix(in srgb,var(--few) 16%,transparent);border-radius:6px;padding:6px 10px}
 .scroll{overflow:auto;flex:1;min-height:0}
 .list{padding:0;margin:0;list-style:none}
-.item{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;cursor:pointer;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;cursor:pointer;border-bottom:1px solid var(--line)}
 .item:hover,.item.sel{background:color-mix(in srgb,var(--sign) 8%,transparent)}
 .badge{font:700 22px/1 var(--display);text-align:center;font-variant-numeric:tabular-nums;border-radius:6px;padding:7px 0;color:#fff}
 .badge small{display:block;font:500 10px/1.1 var(--body);letter-spacing:.04em;text-transform:uppercase;opacity:.92}
@@ -78,6 +78,27 @@ input[type=range]{flex:1;min-width:110px;accent-color:var(--sign)}
 .leaflet-container{font:inherit;background:var(--land)}
 .pin{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;color:#fff;font:700 15px/1 var(--display);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
 .pin.fc{border-style:dashed}
+.pin.precio{width:50px;height:30px;margin-top:4px;font-size:14px;box-sizing:border-box}
+.pin.mejor{outline:3px solid var(--few)}
+.meta-destino{width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#fff;border:6px solid #d13b3b;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.campo{display:grid;gap:4px;min-width:0}
+.campo.ancho{grid-column:1/-1}
+.campo span{font:600 12px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.campo select{width:100%;min-height:42px;font-size:16px}
+.when .check{text-transform:none;letter-spacing:0;font-weight:400;color:var(--fg);width:100%;display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}
+.check input{width:18px;height:18px;accent-color:var(--sign);flex:none}
+.item .badge span{font-size:18px;white-space:nowrap}
+.chip{display:inline-block;background:var(--few);color:#17202e;border-radius:4px;padding:2px 6px;font:600 11px/1.2 var(--body)}
+.pie{font-size:14px}
+.nosirve{opacity:.65}
+.aviso,.mas{padding:10px 16px;font-size:13px}
+.mas .btn{width:100%;min-height:42px}
+.calle{padding:10px 16px;font-size:13px;border-bottom:1px solid var(--line)}
+.calle p{margin:0}.calle i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.ayuda{padding:10px 16px;font-size:12.5px;color:var(--muted)}
+.fecha{color:var(--muted);font-weight:400}
+.ir{display:block;margin-top:10px;padding:9px;border-radius:6px;background:var(--sign);color:var(--sign-fg)!important;text-align:center;font-weight:600;text-decoration:none}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg)}
 .leaflet-popup-content{margin:14px 16px;min-width:240px}
 .pp h3{font:600 20px/1.1 var(--display);margin:0 0 6px}
@@ -90,8 +111,9 @@ input[type=range]{flex:1;min-width:110px;accent-color:var(--sign)}
 .note{font-size:12px;color:var(--muted);margin:6px 0 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;z-index:1000}
 @media (max-width:760px){
-  .app{grid-template-columns:1fr;grid-template-rows:50vh auto;height:auto}
-  #map{grid-row:1;height:50vh}
+  .app{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}
+  #map{grid-row:1;height:38vh}
+  #map.con-ficha{height:66vh}
   aside{grid-row:2;border-right:none}
   .scroll{overflow:visible}
 }
@@ -103,12 +125,23 @@ input[type=range]{flex:1;min-width:110px;accent-color:var(--sign)}
   <aside>
     <div class="head">
       <div class="brand"><div class="psign" aria-hidden="true">P</div>
-        <div><h1>Aparca Girona</h1><p class="sub">Aparcamientos públicos y zonas de pago en la calle</p></div></div>
+        <div><h1>Aparca Girona</h1><p class="sub">¿Dónde te conviene aparcar?</p></div></div>
       <div class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-p" aria-selected="true">Parkings cerrados</button>
-        <button type="button" role="tab" id="tab-z" aria-selected="false">Zona azul y verde</button>
+        <button type="button" role="tab" id="tab-c" aria-selected="true">Dónde aparco</button>
+        <button type="button" role="tab" id="tab-p" aria-selected="false">Parkings</button>
+        <button type="button" role="tab" id="tab-z" aria-selected="false">Zona azul</button>
       </div>
-      <div id="pctrl" class="when">
+      <div class="campos" data-modo="comparar">
+        <label class="campo ancho"><span>¿Adónde vas?</span><select id="destino"><option value="aqui">Mi ubicación</option></select></label>
+        <label class="campo"><span>¿Cuánto rato?</span><select id="duracion">
+          <option value="30">30 minutos</option><option value="60">1 hora</option><option value="120" selected>2 horas</option>
+          <option value="180">3 horas</option><option value="240">4 horas</option><option value="600">Todo el día (10 h)</option><option value="1440">24 horas</option>
+        </select></label>
+        <label class="campo"><span>Ordenar por</span><select id="criterio">
+          <option value="equilibrado">Recomendado</option><option value="precio">Más barato</option><option value="cercania">Más cerca</option>
+        </select></label>
+      </div>
+      <div id="pctrl" class="when" data-modo="comparar parkings">
         <label for="day">¿Cuándo llegas?</label>
         <div class="row">
           <select id="day" aria-label="Día">
@@ -120,10 +153,11 @@ input[type=range]{flex:1;min-width:110px;accent-color:var(--sign)}
         </div>
         <div class="row">
           <button class="btn" id="now" type="button">Ahora</button>
-          <button class="btn" id="locate" type="button">Cerca de mí</button>
+          <button class="btn" id="locate" type="button" data-modo="parkings" hidden>Cerca de mí</button>
         </div>
+        <label class="check" data-modo="comparar"><input type="checkbox" id="sinetiqueta">Mi coche no tiene etiqueta ambiental</label>
         <div class="banner" id="fcbanner" hidden>Previsión orientativa: no son datos reales.</div>
-        <div class="legend">
+        <div class="legend" data-modo="parkings" hidden>
           <span><i class="dot" style="background:var(--free)"></i>Hay sitio</span>
           <span><i class="dot" style="background:var(--few)"></i>Pocas plazas</span>
           <span><i class="dot" style="background:var(--full)"></i>Lleno</span>
@@ -133,8 +167,13 @@ input[type=range]{flex:1;min-width:110px;accent-color:var(--sign)}
       </div>
     </div>
     <div class="scroll">
-      <ul class="list" id="list"></ul>
-      <div class="zones" id="zones" hidden>
+      <div data-modo="comparar">
+        <ul class="list" id="resultados"></ul>
+        <div class="calle" id="calle"></div>
+        <p class="ayuda">Los minutos a pie son aproximados. «Recomendado» suma el precio y 30 céntimos por cada minuto a pie. Los aparcamientos gratuitos no tienen contador de plazas: lleva pensada una alternativa. Solo mostramos precios publicados por el operador. Sin etiqueta ambiental no se puede entrar en la <a href="https://web.girona.cat/zbe/caracteristiques" target="_blank" rel="noopener">zona de bajas emisiones (ZBE)</a> de lunes a viernes laborables, de 7 a 20 h.</p>
+      </div>
+      <ul class="list" id="list" data-modo="parkings" hidden></ul>
+      <div class="zones" id="zones" data-modo="calle" hidden>
         <div id="zonas-lista" style="display:contents"></div>
         <p class="note">No hay datos de ocupación de las plazas en la calle. Las zonas exactas están en el <a href="https://web.girona.cat/mobilitat/aparcaments/zones/planol" target="_blank" rel="noopener">plano oficial</a> y en el <a href="https://umat.girona.cat/vu/mapa/mobilitat/" target="_blank" rel="noopener">mapa de movilidad</a>. Tarifas: <a href="https://web.girona.cat/mobilitat/aparcaments/zones/tarifes" target="_blank" rel="noopener">Ajuntament de Girona</a> (vigentes desde 24/06/2024).</p>
       </div>

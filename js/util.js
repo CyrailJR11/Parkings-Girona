@@ -3,6 +3,7 @@ export const $ = (id) => document.getElementById(id);
 export const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 export const color = (nivel) => cssVar("--" + nivel);
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export const euros = (n) => n.toLocaleString("es-ES", { minimumFractionDigits: n === 0 ? 0 : 2, maximumFractionDigits: 2 }) + " €";
 export function hace(ts) {
   const m = Math.round((Date.now() - ts) / 60000);
   return m < 1 ? "hace un momento" : m < 60 ? "hace " + m + " min" : "hace " + Math.floor(m / 60) + " h";
